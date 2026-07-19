@@ -15,7 +15,7 @@ dotenv.config()
 const port=process.env.PORT || 5000
 
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:process.env.FRONTEND_URL,
     credentials:true
 }))
 app.use(express.json())
@@ -29,8 +29,9 @@ app.use("/api/story",storyRouter)
 app.use("/api/message",messageRouter)
 
 
-server.listen(port , ()=>{
+server.listen(port,()=>{
     connectDb()
     console.log("server started")
 })
+
 
